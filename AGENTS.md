@@ -15,3 +15,6 @@ Tauri v2 (Rust), React 19, TypeScript, Vite, and Tailwind CSS v4. Planned module
 
 ## Standards
 Use strict TypeScript. In Rust, handle fallible I/O without `unwrap()`. Use standard international naming, minimal comments, and concise, direct English communication.
+
+## Agent Execution & Verification
+At session start, read `STATUS.md`; update it when completing milestones. Run `npm run check` before concluding tasks.

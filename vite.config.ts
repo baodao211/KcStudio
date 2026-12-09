@@ -5,5 +5,5 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   clearScreen: false,
-  server: { strictPort: true },
+  server: { strictPort: true, watch: { ignored: ["**/src-tauri/target/**"] } },
 });
