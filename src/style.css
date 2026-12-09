@@ -11,6 +11,16 @@
 
 * { box-sizing: border-box; }
 
+.toolbar-button {
+  border: 1px solid #303744;
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  color: #c9d1d9;
+  font-size: 0.75rem;
+}
+
+.toolbar-button:hover { background: #262c36; }
+
 body {
   margin: 0;
   min-width: 900px;
