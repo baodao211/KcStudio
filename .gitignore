@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+dist/
+.vite/
+
+# Rust and Tauri
+/src-tauri/target/
+/src-tauri/gen/schemas/
+*.pdb
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Arduino build output
+build/
+*.hex
+*.elf

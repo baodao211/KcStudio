@@ -1,0 +1,17 @@
+# KcStudio Engineering Guide
+
+## Product scope
+KcStudio is a lightweight Tauri desktop IDE for KCBot robots, with synchronized/switchable visual Blocks and C++ workflows, a Serial Monitor, and firmware upload.
+
+## Stack
+Tauri v2 (Rust), React 19, TypeScript, Vite, and Tailwind CSS v4. Planned modules: `blockly` for visual blocks and Arduino C++ generation, `@monaco-editor/react` for C++ editing, the Rust `serialport` crate for COM port streaming, and an `arduino-cli` subprocess runner for compile/upload.
+
+## Boundaries
+- `src-tauri/src/`: system layer only: COM discovery and I/O, serial stream Tauri events, `.ino`/`.kcproj` file read/write, and `arduino-cli` subprocesses. Keep UI and code generation out of Rust.
+- `src/features/blocks/`: Blockly workspace, KCBot blocks, and C++ generator.
+- `src/features/editor/`: C++/Arduino source editor and read-only generated-code preview.
+- `src/features/serial/`: COM selector, baud control, monitor console, and compile/upload triggers.
+- `src/components/layout/`: app shell, top toolbar, mode switcher, and bottom status bar.
+
+## Standards
+Use strict TypeScript. In Rust, handle fallible I/O without `unwrap()`. Use standard international naming, minimal comments, and concise, direct English communication.
