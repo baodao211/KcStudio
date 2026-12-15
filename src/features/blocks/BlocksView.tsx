@@ -1,11 +1,21 @@
-export function BlocksView() {
+import { BlocksWorkspace } from "./BlocksWorkspace";
+import type { KcbotWorkspaceState } from "../editor/project";
+
+export function BlocksView({ workspaceState, onWorkspaceChange, onCodeChange }: {
+  workspaceState: KcbotWorkspaceState | null;
+  onWorkspaceChange: (state: KcbotWorkspaceState) => void;
+  onCodeChange: (code: string, changed: boolean) => void;
+}) {
   return (
-    <div className="grid flex-1 place-items-center rounded-xl border border-dashed border-[#303744] bg-[#161b22]">
-      <div className="text-center">
-        <div className="mx-auto mb-3 grid size-12 place-items-center rounded-xl bg-[#1f6feb]/15 text-2xl text-[#58a6ff]" aria-hidden="true">▦</div>
-        <h1 className="text-sm font-medium text-[#c9d1d9]">Blocks workspace</h1>
-        <p className="mt-1 text-xs text-[#6e7681]">Blockly integration is coming soon.</p>
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[#262c36] bg-[#161b22]">
+      <div className="flex items-center justify-between gap-4 border-b border-[#262c36] px-4 py-2.5">
+        <div>
+          <h1 className="text-xs font-medium text-[#c9d1d9]">Blocks · visual program</h1>
+          <p className="mt-1 text-[11px] text-[#8b949e]">Drag blocks from a category into the setup or loop. Switch to C++ to see the generated sketch.</p>
+        </div>
+        <span title="This workspace generates Arduino C++ for KCBot" className="rounded-md bg-[#1f6feb]/15 px-2 py-1 text-[10px] text-[#79c0ff]">KCBot</span>
       </div>
+      <BlocksWorkspace workspaceState={workspaceState} onWorkspaceChange={onWorkspaceChange} onCodeChange={onCodeChange} />
     </div>
   );
 }

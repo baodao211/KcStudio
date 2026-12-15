@@ -23,3 +23,6 @@ At session start, read `STATUS.md`; update it when completing milestones. Run `n
 - Use plain labels and brief `title` tooltips for toolbar actions, mode switches, and status badges.
 - Show helpful starter hints and clear mode indicators instead of unexplained blank screens.
 - Translate technical errors into calm, actionable UI messages; never show raw stacks or serde errors.
+
+## Git Workflow
+- Keep small tweaks uncommitted and bundle them into the next medium or large milestone commit; always commit and push completed milestones.

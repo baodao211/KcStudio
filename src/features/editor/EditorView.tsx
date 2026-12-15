@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { CodeEditor } from "./CodeEditor";
 
 export interface EditorActions {
@@ -9,7 +8,7 @@ export interface EditorActions {
   saveProjectAs: () => void;
 }
 
-export function EditorView({ code, onCodeChange, fileName, dirty, error, onDismissError, actions, onReturnToBlocks }: {
+export function EditorView({ code, onCodeChange, fileName, dirty, error, onDismissError, actions, onReturnToBlocks, preview, onPreviewChange }: {
   code: string;
   onCodeChange: (code: string) => void;
   fileName: string;
@@ -18,9 +17,9 @@ export function EditorView({ code, onCodeChange, fileName, dirty, error, onDismi
   onDismissError: () => void;
   actions: EditorActions;
   onReturnToBlocks: () => void;
+  preview: boolean;
+  onPreviewChange: (preview: boolean) => void;
 }) {
-  const [preview, setPreview] = useState(false);
-
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[#262c36] bg-[#161b22]">
       <div className="flex flex-wrap items-center gap-2 border-b border-[#262c36] px-3 py-2">
@@ -40,10 +39,10 @@ export function EditorView({ code, onCodeChange, fileName, dirty, error, onDismi
       </div>}
       <div className="flex items-center justify-between gap-3 border-b border-[#262c36] px-3 py-2">
         <div className="text-xs">
-          {preview ? <><span className="rounded bg-[#1f6feb]/20 px-2 py-1 text-[#79c0ff]">Read-only code preview</span><span className="ml-2 text-[#8b949e]">Blocks generation will connect here in Milestone 3.</span></> : <span className="text-[#8b949e]">Editable Arduino C++</span>}
+          {preview ? <><span title="Generated from your visual blocks and locked to prevent accidental edits" className="rounded bg-[#1f6feb]/20 px-2 py-1 text-[#79c0ff]">Generated preview · read only</span><span className="ml-2 text-[#8b949e]">Switch to Edit C++ to make direct changes.</span></> : <span className="text-[#8b949e]">Editable Arduino C++</span>}
         </div>
         <div className="flex gap-2">
-          <button title={preview ? "Edit the C++ code directly" : "Show a read-only code preview"} onClick={() => setPreview(!preview)} className="toolbar-button">{preview ? "Edit C++" : "Preview code"}</button>
+          <button title={preview ? "Detach from Blocks and edit the C++ code directly" : "Show the current generated code read-only"} onClick={() => onPreviewChange(!preview)} className="toolbar-button">{preview ? "Edit C++" : "Preview code"}</button>
           <button title="Return to visual Blocks mode" onClick={onReturnToBlocks} className="toolbar-button">Return to Blocks</button>
         </div>
       </div>

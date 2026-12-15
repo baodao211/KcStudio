@@ -3,8 +3,10 @@ import { invoke } from "@tauri-apps/api/core";
 export interface ProjectFile {
   version: number;
   code: string;
-  workspace: unknown | null;
+  workspace: KcbotWorkspaceState | null;
 }
+
+export type KcbotWorkspaceState = Record<string, unknown>;
 
 export interface OpenedSketch {
   path: string;

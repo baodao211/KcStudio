@@ -1,0 +1,22 @@
+.blockly-host {
+  background: #0f1115;
+}
+
+.blockly-host .blocklyMainBackground {
+  fill: #0f1115;
+  stroke: #262c36;
+}
+
+.blockly-host .blocklyToolboxDiv,
+.blockly-host .blocklyFlyout {
+  background: #161b22;
+}
+
+.blockly-host .blocklyTreeLabel,
+.blockly-host .blocklyText {
+  fill: #e6edf3;
+}
+
+.blockly-host .blocklyTreeRow:not(.blocklyTreeSelected):hover {
+  background: #262c36;
+}

@@ -8,12 +8,12 @@
 - Serial monitor with port/baud controls, connect/disconnect, log, send, and line-ending selection; the status bar reflects serial events.
 - Local Monaco C++ editor with starter sketch, read-only preview, and `.ino`/`.kcproj` open/save actions.
 - Native Rust file dialogs, extension checks, project JSON validation, and friendly file error messages.
+- Blockly workspace with a KCBot starter program, motor/servo/ultrasonic/LED blocks, standard control/math blocks, generated Arduino C++ preview, and `.kcproj` workspace persistence.
+- KCBot defaults centralized in `src/features/blocks/blocksConfig.ts`: `kmotor` channels 0/1, status LED 13, 9600 baud, Uno FQBN, servo pin 9, and ultrasonic pins 11/12.
 
 ## Placeholder
-- Blocks workspace, live generated-code sync, compile, and firmware upload remain placeholders.
+- Compile and firmware upload remain placeholders.
 - Physical COM port behavior has not been exercised with a KCBot attached.
 
 ## Next milestones
-2. C++ editor, project files, and generated-code preview.
-3. Blockly workspace and KCBot Arduino C++ generator.
 4. `arduino-cli` compile and firmware upload.
