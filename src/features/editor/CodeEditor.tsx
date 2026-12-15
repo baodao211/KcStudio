@@ -1,8 +1,8 @@
 import Editor from "@monaco-editor/react";
 import { loader } from "@monaco-editor/react";
-import * as monaco from "../../../node_modules/monaco-editor/esm/vs/editor/editor.api.js";
-import "../../../node_modules/monaco-editor/esm/vs/basic-languages/cpp/cpp.contribution.js";
-import editorWorker from "../../../node_modules/monaco-editor/esm/vs/editor/editor.worker?worker";
+import * as monaco from "monaco-editor/esm/vs/editor/editor.api.js";
+import "monaco-editor/esm/vs/basic-languages/cpp/cpp.contribution.js";
+import editorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker";
 
 loader.config({ monaco });
 monaco.editor.defineTheme("kcstudio-dark", {
